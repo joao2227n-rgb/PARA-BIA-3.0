@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Uma mensagem pra você 💙</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 20px;
+      background: linear-gradient(135deg, #e0f2ff, #f7fbff);
+      font-family: "Segoe UI", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      background: white;
+      padding: clamp(24px, 5vw, 35px);
+      border-radius: 20px;
+      width: 100%;
+      max-width: 480px;
+      text-align: center;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+      animation: fadeUp 1s ease forwards;
+    }
+
+    h1 {
+      margin-bottom: 15px;
+      color: #3b82f6;
+      font-size: clamp(1.4rem, 5vw, 1.7rem);
+    }
+
+    p {
+      font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+      color: #444;
+      line-height: 1.6;
+      min-height: 90px;
+    }
+
+    .assinatura {
+      margin-top: 20px;
+      font-weight: 600;
+      color: #555;
+      font-size: clamp(0.85rem, 2.5vw, 1rem);
+    }
+
+    .btn-proximo {
+      margin-top: 22px;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #60a5fa, #3b82f6);
+      color: white;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 10px 25px rgba(59, 130, 246, 0.35);
+      transition: all 0.25s ease;
+      width: 100%;
+      max-width: 260px;
+    }
+
+    .btn-proximo:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(59, 130, 246, 0.5);
+    }
+
+    @keyframes fadeUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* corações */
+    .heart {
+      position: absolute;
+      color: #93c5fd;
+      font-size: 14px;
+      animation: float linear infinite;
+      opacity: 0.6;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes float {
+  from {
+    transform: translateY(110vh);
+  }
+  to {
+    transform: translateY(-120vh);
+  }
+}
+
+
+    /* fotos */
+    .foto-flutuante {
+      position: absolute;
+      object-fit: cover;
+      border-radius: 12px;
+      opacity: 0.4;
+      animation: subirFoto linear infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    @keyframes subirFoto {
+  from {
+    transform: translateY(120vh);
+  }
+  to {
+    transform: translateY(-130vh);
+  }
+}
+
+
+    @media (max-width: 380px) {
+      p {
+        min-height: 70px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="card">
+    <h1>Oi Macaquinha 💙</h1>
+    <p id="mensagem"></p>
+    <div class="assinatura">— ATT SEU MELHOR AMIGO (JOÃO)</div>
+
+    <button class="btn-proximo" onclick="irParaProxima()">
+      Próximo →
+    </button>
+  </div>
+
+  <script>
+    const texto =
+      "Eu até pensei em fazer uma cartinha à mão, mas minha letra é em hieróglifo " +
+      "então decidi fazer do meu jeito nerd 🤓 mesmo. Espero que goste.";
+
+    let i = 0;
+    function escrever() {
+      if (i < texto.length) {
+        document.getElementById("mensagem").innerHTML += texto.charAt(i);
+        i++;
+        setTimeout(escrever, 45);
+      }
+    }
+    escrever();
+
+    // corações
+    setInterval(() => {
+      const heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💙";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (6 + Math.random() * 6) + "s";
+      document.body.appendChild(heart);
+      setTimeout(() => heart.remove(), 25000);
+    }, 600);
+
+    // fotos
+    const fotos = [
+      "imgs/foto1.png",
+      "imgs/foto2.png",
+      "imgs/foto3.png",
+    ];
+
+    setInterval(() => {
+      const img = document.createElement("img");
+      img.src = fotos[Math.floor(Math.random() * fotos.length)];
+      img.className = "foto-flutuante";
+      img.style.left = Math.random() * 100 + "vw";
+      img.style.animationDuration = (20 + Math.random() * 8) + "s";
+      img.style.width = img.style.height = (40 + Math.random() * 30) + "px";
+      document.body.appendChild(img);
+      setTimeout(() => img.remove(), 25000);
+    }, 600);
+
+    function irParaProxima() {
+      window.location.href = "pagina2.html";
+    }
+  </script>
+
+</body>
+</html>
